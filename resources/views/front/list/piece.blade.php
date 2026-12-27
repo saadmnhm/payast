@@ -24,6 +24,9 @@
             </div>
             <div class="list-filter">
                 <form id="filterForm" method="GET">
+                    @foreach((array) request('constructeur', []) as $constructeurId)
+                        <input type="hidden" name="constructeur[]" value="{{ $constructeurId }}">
+                    @endforeach
                     <!-- Prix Filter -->
                     <div class="filter-group ">
                         <button type="button" class="btn-filter" data-bs-toggle="collapse" data-bs-target="#prixFilter">

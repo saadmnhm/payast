@@ -17,6 +17,7 @@ class Piece extends Model
         'price',
         'category_id',
         'brand_id',
+        'constructeur_id',
         'image',
         'description',
         'stock',

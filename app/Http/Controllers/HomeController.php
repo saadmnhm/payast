@@ -15,7 +15,15 @@ class HomeController extends Controller
     
     public function home()
     {
-        return view('front.home');
+        $mobileBrands = \App\Models\Brand::where('is_active', true)
+            ->orderBy('label')
+            ->get();
+
+        $mobileConstructeurs = \App\Models\Constructeur::where('is_active', true)
+            ->orderBy('label')
+            ->get();
+
+        return view('front.home', compact('mobileBrands', 'mobileConstructeurs'));
     }
 
     // public function promo() {

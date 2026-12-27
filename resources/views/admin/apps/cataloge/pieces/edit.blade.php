@@ -88,7 +88,7 @@
                         </div>
 
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-6">
                                 <div class="mb-10">
                                     <label class="form-label">Marque</label>
                                     <select name="brand_id" class="form-select @error('brand_id') is-invalid @enderror">
@@ -101,6 +101,23 @@
                                         @endforeach
                                     </select>
                                     @error('brand_id')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-10">
+                                    <label class="form-label">Constructeur</label>
+                                    <select name="constructeur_id" class="form-select @error('constructeur_id') is-invalid @enderror">
+                                        <option value="">-- Sélectionner un constructeur --</option>
+                                        @foreach($constructeurs as $constructeur)
+                                            <option value="{{ $constructeur->id }}" 
+                                                {{ old('constructeur_id', $piece->constructeur_id) == $constructeur->id ? 'selected' : '' }}>
+                                                {{ $constructeur->label }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    @error('constructeur_id')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>

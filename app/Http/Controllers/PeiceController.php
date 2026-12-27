@@ -64,6 +64,10 @@ class PeiceController extends Controller
             $query->whereIn('brand_id', $request->brand);
         }
 
+        if ($request->filled('constructeur')) {
+            $query->whereIn('constructeur_id', $request->constructeur);
+        }
+
         if ($request->filled('stock')) {
             if ($request->stock === 'available') {
                 $query->where('stock', '>', 0);

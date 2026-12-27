@@ -2,6 +2,64 @@
 
 @section('content')
 
+    @php
+        $mobileBrands = $mobileBrands ?? collect();
+        $mobileConstructeurs = $mobileConstructeurs ?? collect();
+    @endphp
+    @if($mobileBrands->count() || $mobileConstructeurs->count())
+        <section class="mobile-stories-nav" aria-label="Marques et constructeurs">
+            <div class="mobile-stories-head">
+                <h2>TROUVER PAR MARQUE</h2>
+                <div class="mobile-stories-tabs">
+                    @if($mobileConstructeurs->count())
+                        <button type="button" class="stories-tab active" data-stories-tab="constructeurs">Constructeurs</button>
+                    @endif
+                    @if($mobileBrands->count())
+                        <button type="button" class="stories-tab {{ $mobileConstructeurs->count() ? '' : 'active' }}" data-stories-tab="marques">Marques</button>
+                    @endif
+                </div>
+            </div>
+
+            @if($mobileConstructeurs->count())
+                <div class="stories-rail active" data-stories-rail="constructeurs">
+                    @foreach($mobileConstructeurs as $constructeur)
+                        <a href="{{ route('front.list', ['constructeur' => [$constructeur->id]]) }}" class="story-item">
+                            <span class="story-ring">
+                                <span class="story-avatar">
+                                    @if($constructeur->image)
+                                        <img src="{{ asset('uploads/'.$constructeur->image) }}" alt="{{ $constructeur->label }}" loading="lazy">
+                                    @else
+                                        <span class="story-initial">{{ strtoupper(mb_substr($constructeur->label, 0, 2)) }}</span>
+                                    @endif
+                                </span>
+                            </span>
+                            <span class="story-name">{{ $constructeur->label }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+
+            @if($mobileBrands->count())
+                <div class="stories-rail {{ $mobileConstructeurs->count() ? '' : 'active' }}" data-stories-rail="marques">
+                    @foreach($mobileBrands as $brand)
+                        <a href="{{ route('front.list', ['brand' => [$brand->id]]) }}" class="story-item">
+                            <span class="story-ring">
+                                <span class="story-avatar">
+                                    @if($brand->image)
+                                        <img src="{{ asset('uploads/'.$brand->image) }}" alt="{{ $brand->label }}" loading="lazy">
+                                    @else
+                                        <span class="story-initial">{{ strtoupper(mb_substr($brand->label, 0, 2)) }}</span>
+                                    @endif
+                                </span>
+                            </span>
+                            <span class="story-name">{{ $brand->label }}</span>
+                        </a>
+                    @endforeach
+                </div>
+            @endif
+        </section>
+    @endif
+
         <div class="title-page">
             <h1>Le meilleur choix de pièces auto en ligne au Maroc</h1>
         </div>
@@ -31,6 +89,8 @@
         </div>
     </section>
 
+
+
     <section class="slides">
 
         <div class="container p-0 mt-4 slides-container">
@@ -49,6 +109,8 @@
             </div>
       </div>
     </section>
+
+
 
         <!-- Brands -->
 <section class="brands" id="brands">
@@ -330,6 +392,19 @@ function wrapPartial(min, max) {
     return ((r + v % r) % r) + min;
   }
 }
+
+// Mobile stories tabs
+document.querySelectorAll('.stories-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    var target = tab.getAttribute('data-stories-tab');
+    document.querySelectorAll('.stories-tab').forEach(function(t) {
+      t.classList.toggle('active', t === tab);
+    });
+    document.querySelectorAll('.stories-rail').forEach(function(rail) {
+      rail.classList.toggle('active', rail.getAttribute('data-stories-rail') === target);
+    });
+  });
+});
 
 </script>
 @endsection

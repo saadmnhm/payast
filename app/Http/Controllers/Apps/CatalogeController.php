@@ -180,7 +180,8 @@ class CatalogeController extends Controller
     {
         $categories = CatalogCategory::orderBy('title')->get();
         $brands = \App\Models\Brand::where('is_active', true)->orderBy('label')->get();
-        return view('admin.apps.cataloge.pieces.create', compact('categories', 'brands'));
+        $constructeurs = \App\Models\Constructeur::where('is_active', true)->orderBy('label')->get();
+        return view('admin.apps.cataloge.pieces.create', compact('categories', 'brands', 'constructeurs'));
     }
 
     public function storePiece(Request $request)
@@ -191,6 +192,7 @@ class CatalogeController extends Controller
             'price' => 'required|numeric|min:0',
             'category_id' => 'nullable|exists:catalog_categories,id',
             'brand_id' => 'nullable|exists:brands,id',
+            'constructeur_id' => 'nullable|exists:constructeurs,id',
             'image' => 'nullable|image|max:2048',
             'description' => 'nullable|string',
             'stock' => 'nullable|integer|min:0',
@@ -228,7 +230,8 @@ class CatalogeController extends Controller
         $piece->load('promotions');
         $categories = CatalogCategory::orderBy('title')->get();
         $brands = \App\Models\Brand::where('is_active', true)->orderBy('label')->get();
-        return view('admin.apps.cataloge.pieces.edit', compact('piece', 'categories', 'brands'));
+        $constructeurs = \App\Models\Constructeur::where('is_active', true)->orderBy('label')->get();
+        return view('admin.apps.cataloge.pieces.edit', compact('piece', 'categories', 'brands', 'constructeurs'));
     }
 
     public function updatePiece(Request $request, Piece $piece)
@@ -239,6 +242,7 @@ class CatalogeController extends Controller
             'price' => 'required|numeric|min:0',
             'category_id' => 'nullable|exists:catalog_categories,id',
             'brand_id' => 'nullable|exists:brands,id',
+            'constructeur_id' => 'nullable|exists:constructeurs,id',
             'image' => 'nullable|image|max:2048',
             'description' => 'nullable|string',
             'stock' => 'nullable|integer|min:0',

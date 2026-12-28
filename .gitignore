@@ -3,8 +3,10 @@
 /public/hot
 /public/mix-manifest.json
 /vendor
-.env
+
 .env.backup
+.env
+env
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml

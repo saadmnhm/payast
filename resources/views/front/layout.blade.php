@@ -400,7 +400,7 @@
 
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2024 mohamad - Tous droits réservés | Développé avec ❤️ au Abdo Agency</p>
+                <p>&copy; 2024 mohamad - Tous droits réservés | Développé avec ❤️ au digi Agency</p>
             </div>
         </div>
     </footer>

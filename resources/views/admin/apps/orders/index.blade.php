@@ -187,7 +187,7 @@
                 submitButton.setAttribute('data-kt-indicator', 'on');
                 submitButton.disabled = true;
                 
-                fetch(`{{ route('apps.orders.update-status', '') }}/${orderId}`, {
+                fetch(@json(route('apps.orders.update-status', ['order' => '__ORDER_ID__'])).replace('__ORDER_ID__', orderId), {
                     method: 'PATCH',
                     headers: {
                         'Content-Type': 'application/json',

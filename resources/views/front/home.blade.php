@@ -8,7 +8,8 @@
     @endphp
     @if($mobileBrands->count() || $mobileConstructeurs->count())
         <section class="mobile-stories-nav" aria-label="Marques et constructeurs">
-            <div class="mobile-stories-head">
+            <div class="container">
+                            <div class="mobile-stories-head">
                 <h2>TROUVER PAR MARQUE</h2>
                 <div class="mobile-stories-tabs">
                     @if($mobileConstructeurs->count())
@@ -57,6 +58,7 @@
                     @endforeach
                 </div>
             @endif
+            </div>
         </section>
     @endif
 
